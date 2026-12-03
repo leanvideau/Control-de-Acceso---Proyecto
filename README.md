@@ -59,8 +59,27 @@ Para comprobar que la Pi controla el relé, ejecutamos una prueba que lo activa 
 ```bash
 python3 -c "from gpiozero import OutputDevice; from time import sleep; r = OutputDevice(17, active_high=True, initial_value=False); r.on(); sleep(2); r.off()"
 ```
-<!-- video o foto del relé activado -->
 
 ### Relé → Cerradura magnética
-<!-- se completa al instalar la cerradura: fuente 12V → COM, NC → botón de salida → cerradura -->
+Después conectamos la cerradura magnética al relé, alimentada con una fuente de 12V. Usamos el borne NC del relé, así en reposo la cerradura queda alimentada y la reja trabada, y cuando la Pi activa el relé se corta la corriente y la reja se libera.<br>
+El botón de salida lo pusimos en el medio del cable positivo, entre el relé y la cerradura. De esta forma la reja se puede abrir desde adentro aunque la Raspberry o la PC estén apagadas, ya que el botón corta la corriente directamente sin depender de ningún programa.<br>
+
 <img width="2200" height="1480" alt="imagen" src="https://github.com/user-attachments/assets/c44d581d-f861-49ee-bf95-93a3e478082b" />
+
+
+## Red 
+Al principio la Raspberry estaba conectada por WiFi, pero para que la puerta no dependa de la señal la pasamos a cable de red. Le pasamos la IP fija (192.168.1.200) a la conexión por cable y el WiFi lo dejamos de respaldo con IP automática. En el router reservamos la IP de la Pi y la de la PC de recepción por su MAC, así nunca cambian.<br>
+```bash
+sudo nmcli con mod wifi-gym ipv4.method auto ipv4.addresses "" ipv4.gateway "" ipv4.dns ""
+sudo nmcli con mod netplan-eth0 ipv4.addresses 192.168.1.200/24 ipv4.gateway 192.168.1.1 ipv4.dns "192.168.1.1 8.8.8.8" ipv4.method manual
+sudo nmcli con up netplan-eth0
+```
+### Modelado de amenazas
+
+Modelo de amenazas
+| Riesgo | Cómo lo cubrimos |
+|---|---|
+| Que alguien abra la Pi desde la red | Firewall: el puerto 7777 solo desde la PC de recepción, y la conexión entre el Bridge y la Pi usa un token |
+| Corte de luz | Riesgo aceptado: la cerradura se suelta y queda abierto |
+| Acceso remoto a la Pi | No hay puerto SSH abierto, solo desde la red local |
+| Que un socio le preste su DNI a otro | 	Riesgo aceptado: más adelante se podría pasar a QR o huella |
