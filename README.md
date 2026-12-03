@@ -32,8 +32,8 @@ Luego de que el técnico haya instalado todo lo necesario en la PC principal y e
 ```bash
 sudo ufw allow from 192.168.1.0/24 to any port 7777 proto tcp
 ```
-Luego procedemos a probar si el Access Bridge le transmite la conexión al Raspberry, cuando vimos que todo funcionaba solo quedaba, configurar el sistema y conectar el relé y la cerradura magnética. 
-En el sistema le asignamos a cada profesor el rol de personal, para que puedan entrar con su DNI sin ningún problema, y la concedemos a cada uno una cuenta con una contraseña para que tengan sus datos, sus rutinas, la alimentación de sus alumnos, y demás a su disposición.<br>
+Luego procedemos a probar si el Access Bridge le transmite la conexión al Raspberry, cuando vimos que todo funcionaba solo quedaba configurar el sistema y conectar el relé y la cerradura magnética. 
+En el sistema le asignamos a cada profesor el rol de personal, para que puedan entrar con su DNI sin ningún problema, y le concedemos a cada uno una cuenta con una contraseña para que tengan sus datos, sus rutinas, la alimentación de sus alumnos, y demás a su disposición.<br>
 Además importamos los datos de los alumnos al nuevo sistema con su membresía correspondiente.
 
 Para la actualización constante de las membresías de los alumnos hice un programa de python con Claude Opus 5.5 que mediante las cookies de sesión se conecta con las 2 plataformas, Power Gym y GymFlow, revisa los últimos alumnos que pagaron en los 2 sistemas y hace los cambios necesarios automáticamente, siempre y cuando yo le dé permiso para hacerlo. <br>
