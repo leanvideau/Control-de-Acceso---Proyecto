@@ -9,8 +9,8 @@ Primero investigué muchos sistemas de gimnasios, encontré uno que encajaba per
 
 ## Configuración Inicial
 
-Luego de comprar todas las cosas necesarias (Fuente, Micro SD, Gabinete, etc), instalamos el Sistema Operativo Raspberry Pi OS (Debian 13) en la Micro SD desactivando Raspberry Pi Connect,que permite entrar a la Pi de cualquier lugar del mundo y esto no conviene ya que es un riesgo, y es evitable <br>
-Mas adelante logramos establecer una conexión con el Raspberry mediante SSH para configurar todo lo necesario.
+Luego de comprar todas las cosas necesarias (Fuente, Micro SD, Gabinete, etc), instalamos el Sistema Operativo Raspberry Pi OS (Debian 13) en la Micro SD desactivando Raspberry Pi Connect, que permite entrar a la Pi de cualquier lugar del mundo y esto no conviene ya que es un riesgo, y es evitable. <br>
+Más adelante logramos establecer una conexión con el Raspberry mediante SSH para configurar todo lo necesario.
 
 <img width="1111" height="333" alt="imagen" src="https://github.com/user-attachments/assets/dd77e1e1-8382-4a5c-a412-710caa2d0740" />
 
@@ -36,7 +36,7 @@ Luego procedemos a probar si el Access Bridge le transmite la conexión al Raspb
 En el sistema le asignamos a cada profesor el rol de personal, para que puedan entrar con su DNI sin ningún problema, y la concedemos a cada uno una cuenta con una contraseña para que tengan sus datos, sus rutinas, la alimentación de sus alumnos, y demás a su disposición.<br>
 Además importamos los datos de los alumnos al nuevo sistema con su membresía correspondiente.
 
-Para la actualización constante de las membresías de los alumnos hice un programa de python con Claude Opus 5.5 que mediante las cookies de sesión se conecte con las 2 plataformas, Power Gym y Gym Flow, revise los últimos alumnos que pagaron en los 2 sistemas y que haga los cambios necesarios automáticamente, siempre y cuando si le soy permiso para hacerlo. <br>
+Para la actualización constante de las membresías de los alumnos hice un programa de python con Claude Opus 5.5 que mediante las cookies de sesión se conecta con las 2 plataformas, Power Gym y GymFlow, revisa los últimos alumnos que pagaron en los 2 sistemas y hace los cambios necesarios automáticamente, siempre y cuando yo le dé permiso para hacerlo. <br>
 ## Conexión del hardware
 
 Con el sistema funcionando, pasamos a la parte física. Primero conectamos el relé a la Raspberry: el relé tiene tres bornes de control (DC+, DC− e IN) que van a los pines GPIO de la Pi, y el jumper del relé lo dejamos en **H** (High Level Trigger) para que se active cuando la Pi le manda señal alta.<br>
