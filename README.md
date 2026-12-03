@@ -75,7 +75,7 @@ sudo nmcli con up netplan-eth0
 ## Modelo de amenazas
 | Riesgo | Cómo lo cubrimos |
 |---|---|
-| Que alguien abra la Pi desde la red | Firewall: el puerto 7777 solo desde la PC de recepción, y la conexión entre el Bridge y la Pi usa un token |
-| Corte de luz | Riesgo aceptado: la cerradura se suelta y queda abierto |
-| Acceso remoto a la Pi | No hay puerto SSH abierto, solo desde la red local |
+| Que alguien abra la Pi desde la red | El Access Bridge funciona con un token |
+| Corte de luz | Riesgo aceptado: la cerradura se suelta y queda abierta |
+| Acceso remoto a la Pi | No hay puertos abiertos, solo SSH local o por Tailscale |
 | Que un socio le preste su DNI a otro | 	Riesgo aceptado: más adelante se podría pasar a QR o huella |
