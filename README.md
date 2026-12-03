@@ -71,7 +71,6 @@ sudo nmcli con mod wifi-gym ipv4.method auto ipv4.addresses "" ipv4.gateway "" i
 sudo nmcli con mod netplan-eth0 ipv4.addresses 192.168.1.200/24 ipv4.gateway 192.168.1.1 ipv4.dns "192.168.1.1 8.8.8.8" ipv4.method manual
 sudo nmcli con up netplan-eth0
 ```
-### Modelado de amenazas
 
 ## Modelo de amenazas
 | Riesgo | Cómo lo cubrimos |
