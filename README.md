@@ -73,7 +73,7 @@ sudo nmcli con up netplan-eth0
 ```
 ### Modelado de amenazas
 
-Modelo de amenazas
+## Modelo de amenazas
 | Riesgo | Cómo lo cubrimos |
 |---|---|
 | Que alguien abra la Pi desde la red | Firewall: el puerto 7777 solo desde la PC de recepción, y la conexión entre el Bridge y la Pi usa un token |
