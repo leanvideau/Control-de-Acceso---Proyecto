@@ -23,9 +23,6 @@ sudo ufw default allow outgoing
 sudo ufw allow from 192.168.1.0/24 to any port 22 proto tcp
 sudo ufw allow in on tailscale0
 ```
-Y además agregamos un programa, que sirve para que los comandos que demoran, tengan un respaldo de que si se cae la conexión SSH, los mismos sigan corriendo. Programa: **tmux**
-
-<img width="1118" height="583" alt="Captura de pantalla 2026-11-03 171640" src="https://github.com/user-attachments/assets/d0f2f248-5733-4670-82cb-f9348f9acb9b" />
 
 ## Configuración de sistema
 
